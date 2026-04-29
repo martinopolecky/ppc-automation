@@ -1,39 +1,772 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Martin Opolecký - PPC Automation Tool</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Martin Opolecký — PPC specialista. Google Ads, Microsoft Ads, Meta Ads, Sklik. Správa kampaní, automatizace, reporting.">
+  <title>Martin Opolecký — PPC Specialista</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --blue: #1b4f8a;
+      --accent: #2e7de9;
+      --accent-light: #4f9eff;
+      --text: #1a1a2e;
+      --muted: #5a6478;
+      --bg: #f8f9fc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --card-shadow: 0 2px 16px rgba(13,27,42,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,27,42,0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 60px;
+    }
+
+    .nav-logo {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent-light); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--accent-light); }
+
+    /* SECTIONS */
+    section { padding: 5rem 5%; }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 3rem;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #16345e 60%, #1a4a7a 100%);
+      display: flex;
+      align-items: center;
+      padding: 6rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(46,125,233,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: 20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(79,158,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner { max-width: 1060px; margin: 0 auto; position: relative; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(46,125,233,0.2);
+      border: 1px solid rgba(79,158,255,0.35);
+      color: var(--accent-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.75rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    #hero h1 span {
+      background: linear-gradient(90deg, var(--accent-light), #a5c8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(46,125,233,0.4);
+    }
+
+    .hero-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* SERVICES */
+    #sluzby { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      box-shadow: var(--card-shadow);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      background: rgba(46,125,233,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(46,125,233,0.2);
+    }
+
+    /* TOOL */
+    #nastroj { background: var(--navy); color: var(--white); }
+
+    #nastroj h2 { color: var(--white); }
+    #nastroj .lead { color: rgba(255,255,255,0.6); }
+    #nastroj .section-label { color: var(--accent-light); }
+
+    .tool-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .tool-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .feature-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .feature-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-item p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    .code-block {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1.75rem;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.8);
+      overflow-x: auto;
+    }
+
+    .code-block .c { color: #6a9fb5; }
+    .code-block .k { color: #ac7fd8; }
+    .code-block .s { color: #8bc34a; }
+    .code-block .f { color: #4f9eff; }
+    .code-block .n { color: #ffcc80; }
+
+    /* ABOUT */
+    #o-mne { background: var(--white); }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .avatar-block {
+      text-align: center;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin: 0 auto 1.25rem;
+      color: white;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .avatar-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .avatar-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+
+    .platform-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .chip {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+    }
+
+    /* CONTACT */
+    #kontakt {
+      background: linear-gradient(135deg, #0d1b2a 0%, #16345e 100%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    #kontakt h2 { color: var(--white); text-align: center; }
+
+    #kontakt .lead {
+      color: rgba(255,255,255,0.6);
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .contact-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(46,125,233,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #060f1a;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 1.5rem 5%;
+      font-size: 0.8rem;
+    }
+
+    /* DIVIDER */
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .tool-layout, .about-layout { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      section { padding: 3.5rem 5%; }
+    }
+  </style>
 </head>
 <body>
-    <h1>PPC Automation Tool</h1>
-    <p>Freelance PPC specialist managing Google Ads campaigns for multiple clients via MCC.</p>
 
-    <h2>About this tool</h2>
-    <p>A Python-based automation tool for managing and reporting across multiple advertising platforms. Built for internal use to streamline campaign management across client accounts.</p>
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Martin Opolecký <span>/ PPC</span></a>
+  <ul>
+    <li><a href="#sluzby">Služby</a></li>
+    <li><a href="#nastroj">Nástroj</a></li>
+    <li><a href="#o-mne">O mně</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
 
-    <h2>API Integrations</h2>
-    <ul>
-        <li>Google Ads API - campaign management and reporting</li>
-        <li>Google Analytics 4 - performance data and attribution</li>
-        <li>Google Tag Manager API - container management</li>
-        <li>Google Merchant Center - product feed monitoring</li>
-        <li>Meta Ads API - Facebook and Instagram campaigns</li>
-        <li>Microsoft Advertising API - Bing campaigns</li>
-        <li>Seznam Sklik API - Czech market campaigns</li>
-    </ul>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">PPC Specialista</div>
+    <h1>Kampaně, která<br>přinášejí <span>výsledky</span></h1>
+    <p class="hero-desc">
+      Spravuji PPC kampaně pro firmy, které chtějí efektivně investovat rozpočet do reklamy.
+      Pracuji napříč platformami, měřím výsledky a automatizuji rutinní procesy, abych se mohl
+      soustředit na strategii.
+    </p>
+    <a class="hero-cta" href="#kontakt">Nezávazná konzultace &rarr;</a>
 
-    <h2>Use Cases</h2>
-    <ul>
-        <li>Automated cross-platform performance reporting</li>
-        <li>Budget monitoring and low-credit alerts</li>
-        <li>Campaign optimization scripts</li>
-        <li>Merchant Center feed analysis</li>
-        <li>Token health checks across all platforms</li>
-    </ul>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">platforem</div>
+      </div>
+      <div>
+        <div class="stat-num">B2B&nbsp;+&nbsp;B2C</div>
+        <div class="stat-label">typy klientů</div>
+      </div>
+      <div>
+        <div class="stat-num">API</div>
+        <div class="stat-label">automatizace</div>
+      </div>
+      <div>
+        <div class="stat-num">MCC</div>
+        <div class="stat-label">správa účtů</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h2>Contact</h2>
-    <p>Martin Opolecký - martin.opolecky@gmail.com</p>
-    <p>Website: <a href="https://sites.google.com/view/martinopoleck-ppc-specialist/">martinopoleck-ppc-specialist</a></p>
+<!-- SERVICES -->
+<section id="sluzby">
+  <div class="container">
+    <p class="section-label">Služby</p>
+    <h2>Co pro vás mohu udělat</h2>
+    <p class="lead">Plný servis od nastavení kampaní přes průběžnou optimalizaci až po reporting a automatizaci.</p>
+    <div class="section-divider"></div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(66,133,244,0.1);">🔵</div>
+        <h3>Google Ads</h3>
+        <p>Search, Performance Max, Shopping. Správa přes MCC, práce s bidovacími strategiemi, optimalizace konverzního trackingu přes GA4.</p>
+        <div class="tag-list">
+          <span class="tag">Search</span>
+          <span class="tag">PMax</span>
+          <span class="tag">Shopping</span>
+          <span class="tag">Remarketing</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(0,114,206,0.1);">🔷</div>
+        <h3>Microsoft Ads</h3>
+        <p>Search a Shopping kampaně v Bingu. Import z Google Ads, lokální optimalizace, správa přes API s plným reportingem.</p>
+        <div class="tag-list">
+          <span class="tag">Bing Search</span>
+          <span class="tag">Import</span>
+          <span class="tag">Audience Ads</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(24,119,242,0.1);">📘</div>
+        <h3>Meta Ads</h3>
+        <p>Facebook a Instagram kampaně pro e-shopy i lead gen. Tvorba struktur, testování kreativ, optimalizace audience a ROAS.</p>
+        <div class="tag-list">
+          <span class="tag">Facebook</span>
+          <span class="tag">Instagram</span>
+          <span class="tag">Advantage+</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(255,90,0,0.1);">🟠</div>
+        <h3>Sklik</h3>
+        <p>PPC reklama na Seznam.cz. Vhodné jako doplněk Google Ads pro česky mluvící trh. Správa kampaní přes Fenix API.</p>
+        <div class="tag-list">
+          <span class="tag">Sklik Search</span>
+          <span class="tag">Retargeting</span>
+          <span class="tag">Fenix API</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(255,160,0,0.1);">📊</div>
+        <h3>Google Analytics 4</h3>
+        <p>Nastavení GA4 pro správné měření konverzí, propojení s Google Ads, tvorba vlastních reportů a audiences pro remarketing.</p>
+        <div class="tag-list">
+          <span class="tag">Konverzní tracking</span>
+          <span class="tag">Audiences</span>
+          <span class="tag">GTM</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon" style="background:rgba(52,168,83,0.1);">🛒</div>
+        <h3>Merchant Center</h3>
+        <p>Správa produktového feedu, odstraňování chyb, optimalizace názvů a popisů produktů pro lepší viditelnost ve Shopping kampaních.</p>
+        <div class="tag-list">
+          <span class="tag">Feed Management</span>
+          <span class="tag">Shopping</span>
+          <span class="tag">Supplemental Feeds</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOL -->
+<section id="nastroj">
+  <div class="container">
+    <p class="section-label">Automatizace</p>
+    <h2>Vlastní Python nástroj pro správu účtů</h2>
+    <p class="lead">Rutinní operace jako příprava reportů, export dat nebo kontrola kampaní jsou zautomatizované — šetřím čas a minimalizuji chyby.</p>
+    <div class="section-divider" style="background:var(--accent-light);"></div>
+
+    <div class="tool-layout">
+      <div class="tool-features">
+
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <h4>Google Ads API (MCC)</h4>
+            <p>Přístup k více klientským účtům přes jediný Manager Account. Automatický export dat o výkonu, spend a konverzích.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <h4>Microsoft Ads API</h4>
+            <p>Reporting výkonu kampaní z Bingu, synchronizace dat se zbytkem reportovacího pipeline.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <h4>HubSpot CRM integrace</h4>
+            <p>Propojení PPC dat se CRM — mapování UTM parametrů na kampaně, výpočet ROAS z uzavřených obchodů.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <h4>Google Sheets výstupy</h4>
+            <p>Automaticky generované reporty přístupné klientovi v reálném čase — bez nutnosti instalovat cokoliv.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <h4>Sklik Fenix API</h4>
+            <p>Export dat ze Seznam kampaní a jejich začlenění do sdíleného reportovacího ekosystému.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="code-block">
+<span class="c"># Příklad: export Closed Won dealů s ROAS</span>
+
+<span class="k">from</span> google.ads.googleads.client <span class="k">import</span> GoogleAdsClient
+<span class="k">from</span> hubspot <span class="k">import</span> HubSpot
+<span class="k">import</span> pandas <span class="k">as</span> pd
+
+<span class="c"># Inicializace klientů</span>
+ads_client = GoogleAdsClient.<span class="f">load_from_env</span>()
+hs_client = HubSpot(access_token=<span class="s">TOKEN</span>)
+
+<span class="c"># Stažení spend z Google Ads (MCC)</span>
+spend_df = <span class="f">get_campaign_spend</span>(
+    ads_client,
+    customer_id=<span class="s">"374-266-2727"</span>,
+    date_range=<span class="s">"LAST_90_DAYS"</span>
+)
+
+<span class="c"># HubSpot Closed Won dealy</span>
+deals = <span class="f">fetch_closed_won</span>(hs_client)
+deals_df = <span class="f">classify_sources</span>(deals)
+
+<span class="c"># Propojení a výpočet ROAS</span>
+report = deals_df.<span class="f">merge</span>(spend_df, on=<span class="s">"campaign"</span>)
+report[<span class="s">"roas"</span>] = report[<span class="s">"revenue"</span>] / report[<span class="s">"spend"</span>]
+
+<span class="c"># Export do Google Sheets</span>
+<span class="f">write_to_sheets</span>(report, spreadsheet_id=<span class="n">SHEET_ID</span>)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="o-mne">
+  <div class="container">
+    <p class="section-label">O mně</p>
+    <h2>Martin Opolecký</h2>
+    <div class="section-divider"></div>
+
+    <div class="about-layout">
+      <div class="avatar-block">
+        <div class="avatar">MO</div>
+        <div class="avatar-name">Martin Opolecký</div>
+        <div class="avatar-title">PPC Specialista</div>
+      </div>
+
+      <div class="about-text">
+        <p>
+          Specializuji se na výkonnostní reklamu pro B2B i B2C klienty. Pracuji jak s e-shopy
+          na Merchant Centeru a Shopping kampaních, tak s lead gen projekty, kde je klíčové
+          správné propojení reklamních dat s CRM systémem.
+        </p>
+        <p>
+          Vedle samotné správy kampaní kladu důraz na technickou stránku věci — správné
+          měření konverzí, strukturu tracking parametrů a automatizaci reportingu. Věřím,
+          že dobrý PPC specialista musí rozumět datům od kliknutí až po uzavřený obchod.
+        </p>
+        <p>
+          Pro větší efektivitu jsem vyvinul vlastní sadu Python skriptů propojující Google Ads API,
+          Microsoft Ads API, Sklik Fenix API a HubSpot CRM — výsledkem jsou přehledné reporty
+          s reálným ROAS počítaným z CRM dat, ne jen z konverzí v reklamním systému.
+        </p>
+
+        <div class="platform-chips">
+          <span class="chip">Google Ads</span>
+          <span class="chip">Microsoft Ads</span>
+          <span class="chip">Meta Ads</span>
+          <span class="chip">Sklik</span>
+          <span class="chip">Google Analytics 4</span>
+          <span class="chip">Google Tag Manager</span>
+          <span class="chip">Merchant Center</span>
+          <span class="chip">HubSpot</span>
+          <span class="chip">Python</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="container">
+    <p class="section-label" style="text-align:center;">Kontakt</p>
+    <h2>Pojďme probrat váš projekt</h2>
+    <p class="lead">
+      Máte zájem o správu kampaní, audit stávajících účtů nebo konzultaci? Napište mi —
+      obvykle odpovídám do 24 hodin.
+    </p>
+    <div class="contact-links">
+      <a class="contact-btn btn-primary" href="mailto:martin.opolecky@gmail.com">
+        ✉ martin.opolecky@gmail.com
+      </a>
+      <a class="contact-btn btn-outline" href="https://www.linkedin.com/in/martin-opolecky" target="_blank" rel="noopener">
+        LinkedIn &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Martin Opolecký &mdash; PPC Specialista. Všechna práva vyhrazena.</p>
+</footer>
+
 </body>
 </html>
